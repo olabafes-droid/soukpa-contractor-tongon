@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b25">
+  <title>Soukpa Contractor Tongon | Management System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">ST</div>
+        <div><strong>Soukpa Contractor</strong><small>Tongon Management</small></div>
+      </div>
+      <div class="site-label">MINING OPERATIONS</div>
+      <nav id="navigation" aria-label="Main navigation">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span><b data-i18n="dashboard">Dashboard</b></button>
+        <button class="nav-link" data-page="workers"><span>♙</span><b data-i18n="workers">Employees</b></button>
+        <button class="nav-link" data-page="attendance"><span>◷</span><b data-i18n="attendance">Attendance</b></button>
+        <button class="nav-link" data-page="equipment"><span>⚙</span><b data-i18n="equipment">Equipment</b></button>
+        <button class="nav-link" data-page="tsf"><span>◈</span><b data-i18n="tsf">TSF Management</b></button>
+        <button class="nav-link" data-page="materials"><span>▤</span><b data-i18n="materials">Materials & Inventory</b></button>
+        <button class="nav-link" data-page="pit"><span>⬡</span><b data-i18n="pit">PIT Management</b></button>
+        <button class="nav-link" data-page="payroll"><span>＄</span><b data-i18n="payroll">Payroll</b></button>
+        <button class="nav-link" data-page="reports"><span>▥</span><b data-i18n="reports">Reports</b></button>
+        <button class="nav-link" data-page="settings"><span>⚑</span><b data-i18n="settings">Settings</b></button>
+      </nav>
+      <div class="sidebar-foot"><span class="status-dot"></span> Tongon site workspace <small>Demo / local mode</small></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div><div class="eyebrow">SOUKPA CONTRACTOR · TONGON</div><h1 id="pageTitle">Dashboard</h1></div>
+        <div class="top-actions">
+          <select id="language" aria-label="Language">
+            <option value="en">English</option><option value="fr">Français</option><option value="pt">Português</option><option value="ar">العربية</option>
+          </select>
+          <div class="user-chip"><div class="avatar">AD</div><div><strong>Administrator</strong><small>Site management</small></div></div>
+        </div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row"><div><h2>Site overview</h2><p>Monitor your workforce and mining contractor operations.</p></div><div class="date-pill" id="todayDate"></div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total employees</span><span class="stat-icon green">♙</span></div><strong id="statWorkers">0</strong><small>Registered in this system</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Present today</span><span class="stat-icon blue">◷</span></div><strong id="statPresent">0</strong><small>Attendance records today</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Equipment records</span><span class="stat-icon orange">⚙</span></div><strong id="statEquipment">0</strong><small>Tracked site equipment</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Pending payroll</span><span class="stat-icon purple">＄</span></div><strong id="statPayroll">0</strong><small>Awaiting approval</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel"><div class="panel-heading"><div><h3>Quick actions</h3><p>Common site administration tasks</p></div></div>
+            <div class="quick-grid">
+              <button class="quick-action" data-go="workers"><span>＋</span><b>Register employee</b><small>Add a staff record</small></button>
+              <button class="quick-action" data-go="attendance"><span>◷</span><b>Record attendance</b><small>Log a daily check-in</small></button>
+              <button class="quick-action" data-go="equipment"><span>⚙</span><b>Add equipment</b><small>Track site assets</small></button>
+              <button class="quick-action" data-go="payroll"><span>＄</span><b>Manage payroll</b><small>Prepare and approve pay</small></button>
+            </div>
+          </article>
+          <article class="panel"><div class="panel-heading"><div><h3>System connection</h3><p>Current application mode</p></div><span class="pill warning" id="connectionStatus">Connecting…</span></div>
+            <div class="connection-item"><span>Application</span><b class="good">Running</b></div>
+            <div class="connection-item"><span>Local data storage</span><b class="good">Available</b></div>
+            <div class="connection-item"><span>Supabase cloud database</span><b class="muted">Not configured</b></div>
+            <div class="connection-item"><span>ZKTeco fingerprint device</span><b class="muted">Integration required</b></div>
+            <p class="hint">Configure your Supabase project and device middleware before using this system for real site operations.</p>
+          </article>
+        </div>
+        <article class="panel"><div class="panel-heading"><div><h3>Recent activity</h3><p>Latest records added in this browser</p></div></div><div id="recentActivity" class="empty-state">No activity recorded yet.</div></article>
+      </section>
+
+      <section class="page" id="page-workers">
+        <div class="section-toolbar"><div><h2>Employee directory</h2><p>Register and maintain staff information.</p></div><button class="primary-btn" id="addWorkerBtn">＋ Register employee</button></div>
+        <div class="panel"><div class="table-tools"><input id="workerSearch" placeholder="Search name, ID, department..." aria-label="Search employees"><span id="workerCount" class="muted"></span></div>
+          <div class="table-wrap"><table><thead><tr><th>Employee ID</th><th>Full name</th><th>Department</th><th>Position</th><th>Phone</th><th>Status</th><th>Actions</th></tr></thead><tbody id="workersTable"></tbody></table></div>
+          <div id="workersEmpty" class="empty-state">No employees yet. Register the first employee.</div>
+        </div>
+      </section>
+
+      <section class="page" id="page-attendance">
+        <div class="section-toolbar"><div><h2>Attendance management</h2><p>Daily attendance and biometric integration status.</p></div><button class="primary-btn" id="addAttendanceBtn">＋ Record attendance</button></div>
+        <div class="stats-grid compact"><article class="stat-card"><span>Today's records</span><strong id="attendanceToday">0</strong></article><article class="stat-card"><span>Present</span><strong id="attendancePresent">0</strong></article><article class="stat-card"><span>Absent</span><strong id="attendanceAbsent">0</strong></article></div>
+        <article class="panel"><div class="panel-heading"><div><h3>Biometric device</h3><p>ZKTeco fingerprint reader · connection mode: USB / network (middleware required)</p></div><span class="pill warning">Not connected</span></div><p class="hint">This interface can receive verified punch events from ZKTeco-compatible middleware. A browser page cannot directly access every fingerprint device. Do not store fingerprint images or templates in this demo.</p></article>
+        <article class="panel"><div class="table-wrap"><table><thead><tr><th>Date</th><th>Employee</th><th>Employee ID</th><th>Check-in</th><th>Check-out</th><th>Status</th></tr></thead><tbody id="attendanceTable"></tbody></table></div><div id="attendanceEmpty" class="empty-state">No attendance records yet.</div></article>
+      </section>
+
+      <section class="page" id="page-equipment">
+        <div class="section-toolbar"><div><h2>Equipment management</h2><p>Track equipment, allocation and operational status.</p></div><button class="primary-btn" id="addEquipmentBtn">＋ Add equipment</button></div>
+        <article class="panel"><div class="table-wrap"><table><thead><tr><th>Asset ID</th><th>Equipment</th><th>Category</th><th>Location</th><th>Operator</th><th>Status</th><th>Actions</th></tr></thead><tbody id="equipmentTable"></tbody></table></div><div id="equipmentEmpty" class="empty-state">No equipment registered.</div></article>
+      </section>
+
+      <section class="page" id="page-tsf">
+        <div class="section-toolbar"><div><h2>TSF management</h2><p>Tailings Storage Facility operational monitoring register.</p></div><button class="primary-btn" id="addTsfBtn">＋ Add TSF record</button></div>
+        <div class="notice"><b>Operational reminder:</b> This register is an administrative log, not an engineering monitoring or safety instrument. Follow approved site procedures and qualified engineer instructions.</div>
+        <article class="panel"><div class="table-wrap"><table><thead><tr><th>Date</th><th>Area / Facility</th><th>Inspection type</th><th>Recorded by</th><th>Observation</th><th>Risk status</th></tr></thead><tbody id="tsfTable"></tbody></table></div><div id="tsfEmpty" class="empty-state">No TSF records yet.</div></article>
+      </section>
+
+      <section class="page" id="page-materials">
+        <div class="section-toolbar"><div><h2>Materials & inventory</h2><p>Monitor stock quantities and reorder requirements.</p></div><button class="primary-btn" id="addMaterialBtn">＋ Add material</button></div>
+        <article class="panel"><div class="table-wrap"><table><thead><tr><th>Item code</th><th>Material</th><th>Category</th><th>Quantity</th><th>Unit</th><th>Minimum stock</th><th>Stock status</th><th>Actions</th></tr></thead><tbody id="materialsTable"></tbody></table></div><div id="materialsEmpty" class="empty-state">No inventory items yet.</div></article>
+      </section>
+
+      <section class="page" id="page-pit">
+        <div class="section-toolbar"><div><h2>PIT management</h2><p>Open-pit work areas, shift activity and production notes.</p></div><button class="primary-btn" id="addPitBtn">＋ Add PIT record</button></div>
+        <div class="notice">Use this dashboard as a site activity register. It does not replace mine planning, dispatch, geotechnical controls or approved production systems.</div>
+        <article class="panel"><div class="table-wrap"><table><thead><tr><th>Date</th><th>PIT / Zone</th><th>Shift</th><th>Activity</th><th>Supervisor</th><th>Notes</th></tr></thead><tbody id="pitTable"></tbody></table></div><div id="pitEmpty" class="empty-state">No PIT records yet.</div></article>
+      </section>
+
+      <section class="page" id="page-payroll">
+        <div class="section-toolbar"><div><h2>Payroll management</h2><p>Prepare payroll in XOF and route it for approval.</p></div><button class="primary-btn" id="addPayrollBtn">＋ Create payroll</button></div>
+        <div class="notice">Payroll frequency is flexible. Approval route: HR → Finance → Management. Verify all amounts, deductions and statutory obligations before payment.</div>
+        <article class="panel"><div class="table-wrap"><table><thead><tr><th>Period</th><th>Employee</th><th>Basic pay (XOF)</th><th>Deductions</th><th>Net pay</th><th>Approval stage</th><th>Status / Action</th></tr></thead><tbody id="payrollTable"></tbody></table></div><div id="payrollEmpty" class="empty-state">No payroll entries yet.</div></article>
+      </section>
+
+      <section class="page" id="page-reports">
+        <div class="section-toolbar"><div><h2>Reports</h2><p>Export current registers for review.</p></div></div>
+        <div class="report-grid"><article class="panel"><h3>Employee register</h3><p>Download employee information as CSV.</p><button class="secondary-btn" data-export="workers">Export employees</button></article><article class="panel"><h3>Attendance register</h3><p>Download attendance records as CSV.</p><button class="secondary-btn" data-export="attendance">Export attendance</button></article><article class="panel"><h3>Equipment register</h3><p>Download equipment inventory as CSV.</p><button class="secondary-btn" data-export="equipment">Export equipment</button></article><article class="panel"><h3>Payroll register</h3><p>Download payroll entries as CSV.</p><button class="secondary-btn" data-export="payroll">Export payroll</button></article></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="section-toolbar"><div><h2>System settings</h2><p>Configure the application and integrations.</p></div></div>
+        <article class="panel settings-panel"><h3>Supabase database configuration</h3><p>Project URL and publishable key are stored in this browser. Never enter a secret or service-role key.</p><label>Project URL<input id="supabaseUrl" placeholder="https://your-project.supabase.co"></label><label>Anon / publishable key<input id="supabaseKey" placeholder="Supabase anon or publishable key"></label><button class="primary-btn" id="saveSupabase">Save configuration</button><button class="secondary-btn" id="logoutButton" type="button">Sign out</button><p id="supabaseMessage" class="hint"></p></article>
+        <article class="panel settings-panel"><h3>Integration checklist</h3><ul class="checklist"><li>Supabase tables, Row Level Security policies and user roles</li><li>Authentication and secure password reset</li><li>ZKTeco middleware / device SDK and punch-event endpoint</li><li>Equipment telemetry or dispatch API, if live tracking is required</li><li>Backups, audit logs and production security review</li></ul></article>
+        <article class="panel settings-panel"><h3>Demo data</h3><p>Clear all locally stored demo records from this browser.</p><button class="danger-btn" id="clearData">Clear local demo data</button></article>
+      </section>
+
+      <footer>© <span id="year"></span> Soukpa Contractor Tongon · Internal management workspace</footer>
+    </main>
+  </div>
+
+  <section id="authGate" class="auth-gate">
+  <div class="auth-card">
+    <div class="eyebrow">SOUKPA CONTRACTOR TONGON</div>
+    <h1>Secure administrator login</h1>
+    <p>Sign in with an account created in your Supabase Authentication users.</p>
+    <label>Email address<input id="loginEmail" type="email" autocomplete="username" required></label>
+    <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+    <button id="loginButton" class="primary-btn">Sign in</button>
+    <p id="authMessage" class="hint" role="status"></p>
+  </div>
+</section>
+\n  <dialog id="recordDialog">
+    <form method="dialog" id="recordForm">
+      <div class="dialog-head"><div><div class="eyebrow">SITE MANAGEMENT</div><h2 id="dialogTitle">Add record</h2></div><button type="button" class="close-btn" id="closeDialog">×</button></div>
+      <div id="formFields" class="form-grid"></div>
+      <div class="dialog-actions"><button type="button" class="secondary-btn" id="cancelDialog">Cancel</button><button type="submit" class="primary-btn">Save record</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
