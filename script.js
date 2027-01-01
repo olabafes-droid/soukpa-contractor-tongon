@@ -52,9 +52,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (error) throw error;
 
-      alert("Login successful!");
+      alert("Login successful! Welcome to Soukpa Contractor Tongon.");
 
-      console.log("Authenticated user:", data.user);
+const authGate = document.getElementById("authGate");
+
+if (authGate) {
+  authGate.classList.add("hidden");
+}
+
+document.body.classList.remove("locked");
 
     } catch (error) {
 
