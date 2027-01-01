@@ -1,6 +1,6 @@
 
 // SOUKPA CONTRACTOR TONGON
-// Administrator Login - Supabase
+// Supabase Administrator Login
 
 const SUPABASE_URL = "https://bwslwmfczvjidwljrbhi.supabase.co";
 
@@ -13,6 +13,8 @@ const supabaseClient = window.supabase.createClient(
 
 document.addEventListener("DOMContentLoaded", () => {
 
+  const loginButton = document.getElementById("loginbtn");
+
   const emailInput = document.querySelector(
     'input[type="email"]'
   );
@@ -21,69 +23,52 @@ document.addEventListener("DOMContentLoaded", () => {
     'input[type="password"]'
   );
 
-  const loginForm = emailInput?.closest("form");
-
-  const loginButton = loginForm?.querySelector(
-    'button[type="submit"], input[type="submit"]'
-  );
-
-  if (!emailInput || !passwordInput) {
-    console.error("Administrator login fields not found.");
+  if (!loginButton || !emailInput || !passwordInput) {
+    console.error("Login elements not found.");
     return;
   }
 
-  const showMessage = (message) => {
-    let output = document.getElementById("loginMessage");
+  loginButton.addEventListener("click", async (event) => {
 
-    if (!output) {
-      output = document.createElement("p");
-      output.id = "loginMessage";
-      passwordInput.insertAdjacentElement("afterend", output);
-    }
-
-    output.textContent = message;
-  };
-
-  const login = async (event) => {
     event.preventDefault();
 
     const email = emailInput.value.trim();
     const password = passwordInput.value;
 
     if (!email || !password) {
-      showMessage("Please enter your email and password.");
+      alert("Please enter your email and password.");
       return;
     }
 
-    if (loginButton) loginButton.disabled = true;
-
-    showMessage("Logging in...");
+    loginButton.disabled = true;
+    loginButton.textContent = "Signing in...";
 
     try {
       const { data, error } =
         await supabaseClient.auth.signInWithPassword({
-          email,
-          password
+          email: email,
+          password: password
         });
 
       if (error) throw error;
 
-      showMessage("Login successful. Checking administrator access...");
+      alert("Login successful!");
 
-      console.log("Supabase login successful:", data.user.id);
+      console.log("Authenticated user:", data.user);
 
     } catch (error) {
-      console.error("Login error:", error);
-      showMessage("Login failed: " + error.message);
-    } finally {
-      if (loginButton) loginButton.disabled = false;
-    }
-  };
 
-  if (loginForm) {
-    loginForm.addEventListener("submit", login);
-  } else {
-    console.error("Login form not found.");
-  }
+      alert("Login failed: " + error.message);
+
+      console.error(error);
+
+    } finally {
+
+      loginButton.disabled = false;
+      loginButton.textContent = "Sign in";
+
+    }
+
+  });
 
 });
