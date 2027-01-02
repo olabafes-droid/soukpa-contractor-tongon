@@ -12,6 +12,26 @@ const supabaseClient = window.supabase.createClient(
 );
 
 document.addEventListener("DOMContentLoaded", () => {
+  const adminAccessButton =
+  document.getElementById("adminAccessBtn");
+
+const authGate = document.getElementById("authGate");
+
+if (adminAccessButton && authGate) {
+  authGate.style.cssText =
+    "position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(10,30,20,.75)";
+
+  const authCard = authGate.querySelector(".auth-card");
+
+  if (authCard) {
+    authCard.style.cssText =
+      "width:min(420px,100%);background:white;padding:24px;border-radius:16px";
+  }
+
+  adminAccessButton.addEventListener("click", () => {
+    authGate.style.display = "flex";
+  });
+}
 
   const loginButton = document.getElementById("loginbtn");
 
