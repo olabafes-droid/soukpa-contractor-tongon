@@ -145,3 +145,14 @@ alert("Administrator login successful!");
   });
 
 });
+
+// Mobile menu toggle
+const mobileMenu = document.getElementById("mobileMenu");
+const sidebar = document.querySelector(".sidebar");
+
+if (mobileMenu && sidebar) {
+  mobileMenu.addEventListener("click", () => {
+    sidebar.classList.toggle("open");
+  });
+}
+
