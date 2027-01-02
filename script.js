@@ -27,6 +27,45 @@ if (adminAccessButton && authGate) {
     authCard.style.cssText =
       "width:min(420px,100%);background:white;padding:24px;border-radius:16px";
   }
+  
+// Restore and verify the saved administrator session
+document.body.classList.add("locked");
+
+(async () => {
+  try {
+    const { data: { session } } =
+      await supabaseClient.auth.getSession();
+
+    if (!session) {
+      authGate.style.display = "flex";
+      return;
+    }
+
+    const { data: profile, error } = await supabaseClient
+      .from("profiles")
+      .select("role, active")
+      .eq("id", session.user.id)
+      .single();
+
+    if (error) throw error;
+
+    if (profile.role !== "super_admin" ||
+        profile.active !== true) {
+      await supabaseClient.auth.signOut();
+      authGate.style.display = "flex";
+      return;
+    }
+
+    authGate.style.display = "none";
+    document.body.classList.remove("locked");
+
+  } catch (error) {
+    await supabaseClient.auth.signOut();
+    authGate.style.display = "flex";
+    console.error("Session verification failed:", error);
+  }
+})();
+
 
   adminAccessButton.addEventListener("click", () => {
     authGate.style.display = "flex";
