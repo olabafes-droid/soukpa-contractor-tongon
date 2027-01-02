@@ -72,16 +72,24 @@ if (adminAccessButton && authGate) {
 
       if (error) throw error;
 
-      alert("Login successful! Welcome to Soukpa Contractor Tongon.");
+      const { data: profile, error: profileError } =
+  await supabaseClient
+    .from("profiles")
+    .select("role, active")
+    .eq("id", data.user.id)
+    .single();
 
-const authGate = document.getElementById("authGate");
+if (profileError) throw profileError;
 
-if (authGate) {
-  authGate.classList.add("hidden");
+if (profile.role !== "super_admin" || profile.active !== true) {
+  await supabaseClient.auth.signOut();
+  throw new Error("Administrator access denied.");
 }
 
+authGate.style.display = "none";
 document.body.classList.remove("locked");
 
+alert("Administrator login successful!");
     } catch (error) {
 
       alert("Login failed: " + error.message);
